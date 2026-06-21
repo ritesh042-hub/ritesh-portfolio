@@ -21,11 +21,21 @@ const profile = {
 
 const projects = [
   {
+    title: "ResumeFit Radar",
+    stack: "JavaScript, HTML, CSS, Vite",
+    detail:
+      "A free resume and job match analyzer with animated match score, keyword radar, found skills, missing keywords, ATS warnings, and personalized improvement suggestions.",
+    code: "https://github.com/ritesh042-hub/resume-fit-radar",
+    live: "https://resume-fit-radar.vercel.app/",
+    status: "Completed",
+  },
+  {
     title: "SafeZone AI",
     stack: "React.js, Node.js, Firebase, AI Dashboard",
     detail:
       "Safety monitoring project focused on live alerts, real-time records, and emergency support workflow.",
     code: "https://github.com/ritesh042-hub/safezone_ai",
+    live: "",
     status: "Completed",
   },
   {
@@ -34,6 +44,7 @@ const projects = [
     detail:
       "Emergency response system with impact alerts, GPS location capture, hospital mapping, and real-time notifications.",
     code: "https://github.com/ritesh042-hub/crashguard_iot",
+    live: "",
     status: "Completed",
   },
   {
@@ -42,6 +53,7 @@ const projects = [
     detail:
       "Collaborative workspace platform for project creation, task assignment, members, and invitations.",
     code: "https://github.com/ritesh042-hub/project-management",
+    live: "",
     status: "Completed",
   },
   {
@@ -50,6 +62,7 @@ const projects = [
     detail:
       "CLI automation pipeline for decision-maker search, duplicate removal, email preparation, and CSV export.",
     code: "https://github.com/ritesh042-hub/outreach-automation-pipeline",
+    live: "",
     status: "Completed",
   },
   {
@@ -58,6 +71,7 @@ const projects = [
     detail:
       "Campus portal planned with QR attendance, notices, announcements, results, and role-based access.",
     code: "",
+    live: "",
     status: "Under Development",
   },
 ];
@@ -236,6 +250,7 @@ function App() {
   }, []);
 
   const animateRedirect = (event) => {
+    event.stopPropagation();
     event.currentTarget.classList.add("redirecting");
 
     setTimeout(() => {
@@ -307,6 +322,11 @@ function App() {
           <div className="section-title">
             <p className="tag">Selected Work</p>
             <h2>Projects</h2>
+            <p className="section-desc">
+              These projects show my practical experience in full-stack
+              development, IoT systems, automation, Firebase, APIs, databases,
+              and real-time application workflows.
+            </p>
           </div>
 
           <div className="cards">
@@ -335,19 +355,33 @@ function App() {
                 <p className="stack">{project.stack}</p>
                 <p>{project.detail}</p>
 
-                {project.code ? (
-                  <a
-                    className="code-btn"
-                    href={project.code}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={animateRedirect}
-                  >
-                    View Code
-                  </a>
-                ) : (
-                  <span className="code-btn disabled">Code Coming Soon</span>
-                )}
+                <div className="project-actions">
+                  {project.live && (
+                    <a
+                      className="code-btn live-btn"
+                      href={project.live}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={animateRedirect}
+                    >
+                      View Project
+                    </a>
+                  )}
+
+                  {project.code ? (
+                    <a
+                      className="code-btn"
+                      href={project.code}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={animateRedirect}
+                    >
+                      View Code
+                    </a>
+                  ) : (
+                    <span className="code-btn disabled">Code Coming Soon</span>
+                  )}
+                </div>
               </article>
             ))}
           </div>
@@ -357,6 +391,11 @@ function App() {
           <div className="section-title">
             <p className="tag">Toolkit</p>
             <h2>Skills</h2>
+            <p className="section-desc">
+              My technical skills cover programming, frontend development,
+              backend development, databases, IoT basics, API testing,
+              debugging, and project building tools.
+            </p>
           </div>
 
           <div className="skills">
@@ -370,14 +409,12 @@ function App() {
           <div className="section-title">
             <p className="tag">Career Target</p>
             <h2>Looking For Roles</h2>
+            <p className="section-desc">
+              I am open to internships, entry-level opportunities, and full-time
+              roles where I can contribute to software development, IoT
+              solutions, backend systems, APIs, and full-stack products.
+            </p>
           </div>
-
-          <p className="role-intro">
-            I am open to internships, entry-level roles, and full-time
-            opportunities where I can work on software development, full-stack
-            applications, IoT systems, backend APIs, automation, and real-world
-            product development.
-          </p>
 
           <div className="role-grid">
             {targetRoles.map((role, index) => (
@@ -401,6 +438,11 @@ function App() {
           <div className="section-title">
             <p className="tag">Experience</p>
             <h2>Internship</h2>
+            <p className="section-desc">
+              This internship helped me improve my communication, leadership,
+              presentation, web design, troubleshooting, and peer-learning
+              skills through a structured learner-to-leader program.
+            </p>
           </div>
 
           <article
@@ -446,6 +488,12 @@ function App() {
           <div className="section-title">
             <p className="tag">Achievements</p>
             <h2>Certifications</h2>
+            <p className="section-desc">
+              These certifications helped me build industry-relevant skills in
+              Java, frontend development, digital electronics, machine learning,
+              software engineering, data structures, database design, and
+              generative AI.
+            </p>
           </div>
 
           <div className="cert-grid">
@@ -486,8 +534,9 @@ function App() {
             </h2>
 
             <p className="contact-text">
-              I&apos;m open to internships, developer roles, IoT projects, and
-              full-stack opportunities.
+              I&apos;m open to internships, entry-level jobs, full-time
+              developer roles, IoT projects, and full-stack opportunities.
+              Reach out if you are building something exciting.
             </p>
 
             <a

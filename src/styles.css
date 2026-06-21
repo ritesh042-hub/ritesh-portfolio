@@ -419,10 +419,26 @@ h1 {
   line-height: 1.7;
 }
 
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.project-actions .code-btn {
+  margin-top: 0;
+}
+
 .code-btn {
   margin-top: 12px;
   min-height: 40px;
   font-size: 0.9rem;
+}
+
+.live-btn {
+  color: #07111f;
+  background: linear-gradient(135deg, #22c55e, var(--accent));
 }
 
 .code-btn.disabled {
@@ -747,6 +763,14 @@ h1 {
   .internship-link,
   .certificate-btn,
   .code-btn {
+    width: 100%;
+  }
+
+  .project-actions {
+    flex-direction: column;
+  }
+
+  .project-actions .code-btn {
     width: 100%;
   }
 
